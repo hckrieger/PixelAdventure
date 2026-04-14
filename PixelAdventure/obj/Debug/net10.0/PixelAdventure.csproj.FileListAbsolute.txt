@@ -1,0 +1,47 @@
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\Content\Background\Green.xnb
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\Content\Items\Fruits\Apple.xnb
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\Content\Items\Fruits\Cherries.xnb
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\Content\Items\Fruits\Orange.xnb
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\Content\Items\Fruits\Strawberry.xnb
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\Content\Main Characters\Ninja Frog\Idle (32x32).xnb
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\Content\Main Characters\Ninja Frog\Jump (32x32).xnb
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\Content\Main Characters\Ninja Frog\Run (32x32).xnb
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\Content\Terrain\Terrain (16x16).xnb
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\Data\Tilemaps\level.json
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\PixelAdventure.exe
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\PixelAdventure.deps.json
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\PixelAdventure.runtimeconfig.json
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\PixelAdventure.dll
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\PixelAdventure.pdb
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\MonoGame.Framework.dll
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\NVorbis.dll
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\runtimes\android-arm\native\libopenal.so
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\runtimes\android-arm64\native\libopenal.so
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\runtimes\android-x64\native\libopenal.so
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\runtimes\android-x86\native\libopenal.so
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\runtimes\ios-arm64\native\libopenal.a
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\runtimes\iossimulator-arm64\native\libopenal.a
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\runtimes\iossimulator-x64\native\libopenal.a
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\runtimes\linux-arm64\native\libopenal.so
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\runtimes\linux-x64\native\libopenal.so
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\runtimes\osx\native\libopenal.dylib
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\runtimes\win-x64\native\openal.dll
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\runtimes\linux-x64\native\libSDL2-2.0.so.0
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\runtimes\osx\native\libSDL2-2.0.0.dylib
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\runtimes\win-x64\native\SDL2.dll
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\Reusable.dll
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\Reusable.pdb
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\obj\Debug\net10.0\mgcb.tool.restore
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\obj\Debug\net10.0\PixelAdventure.csproj.AssemblyReference.cache
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\obj\Debug\net10.0\PixelAdventure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\obj\Debug\net10.0\PixelAdventure.AssemblyInfoInputs.cache
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\obj\Debug\net10.0\PixelAdventure.AssemblyInfo.cs
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\obj\Debug\net10.0\PixelAdventure.csproj.CoreCompileInputs.cache
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\obj\Debug\net10.0\PixelAdv.77676A54.Up2Date
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\obj\Debug\net10.0\PixelAdventure.dll
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\obj\Debug\net10.0\refint\PixelAdventure.dll
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\obj\Debug\net10.0\PixelAdventure.pdb
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\obj\Debug\net10.0\PixelAdventure.genruntimeconfig.cache
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\obj\Debug\net10.0\ref\PixelAdventure.dll
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\Content\Main Characters\Ninja Frog\Double Jump (32x32).xnb
+C:\Users\hckri\source\repos\MonoGame\games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\Content\Main Characters\Ninja Frog\Fall (32x32).xnb

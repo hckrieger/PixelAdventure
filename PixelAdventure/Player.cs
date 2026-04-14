@@ -1,0 +1,241 @@
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
+using Reusable;
+using Reusable.Services;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+using System.Text;
+
+namespace PixelAdventure
+{
+	public class Player : InteractiveGameEntity
+	{
+		
+
+		//public Vector2 Position { get; set; }
+		private Texture2D texture;
+		private Vector2 velocity;
+		//private Rectangle SourceRectangle;
+		private bool isGrounded = false;
+		private Rectangle localBoundingBox;
+
+		private TiledMap tilemap;
+		private bool hasDoubleJumped = false;
+		private bool isDoubleJumping = false;
+
+		const float gravity = 900;
+		const float maxFallSpeed = 700;
+		int collisions;
+		//private SpriteEffects spriteEffects;
+		private float frameTime;
+		private int speed;
+		private int jumpVelocity;
+
+		private Dictionary<string, Animation> animations;
+		private Animation CurrentAnimation;
+
+		private AnimationHandler playerAnimationHandler;
+
+		private TiledObject data;
+
+		private TileCollisionHandler tileCollisionHandler;
+		private CameraManager cameraManager;	
+		private Rectangle BoundingBox
+		{
+			get
+			{
+				Rectangle spriteBounds = new Rectangle((int)Position.X - (int)OriginToBottomCenter().X, (int)Position.Y - (int)OriginToBottomCenter().Y, 32, 32);
+				
+				return spriteBounds;
+			}
+		}
+
+		Rectangle BoundingBoxForCollisions
+		{
+			get
+			{
+				Rectangle bbox = BoundingBox;
+				bbox.X += 10;
+				bbox.Width -= 20;
+				bbox.Height += 1;
+				return bbox;
+			}
+		}
+
+		private Vector2 OriginToBottomCenter()
+		{
+			return new Vector2(SourceRectangle.Width / 2, SourceRectangle.Height);
+		}
+
+
+		private InputManager inputManager;
+		private DataCache<Texture2D> textureCache;
+
+
+		public Player(TiledObject data, DataCache<Texture2D> textureCache, string textureKey, TilemapManager tilemapManager, InputManager inputManager, CameraManager cameraManager) : base(textureCache, textureKey)
+		{
+			Name = data.Name;	
+			Position = new Vector2(data.X, data.Y);
+			SourceRectangle = new Rectangle(0, 0, 32, 32);
+			Origin = OriginToBottomCenter();
+			speed = data.Properties.GetValue<int>("Speed");
+			jumpVelocity = data.Properties.GetValue<int>("Jump Velocity");
+			this.textureCache = textureCache;
+			this.cameraManager = cameraManager;	
+
+			
+			tilemap = tilemapManager.TiledMap;
+
+			tileCollisionHandler = new TileCollisionHandler(tilemap);
+
+			this.inputManager = inputManager;
+			animations = new Dictionary<string, Animation>();
+			playerAnimationHandler = new AnimationHandler();
+
+			var runAnimation = new Animation("playerRun", new Point(32, 32), .03f, Enumerable.Range(0, 11).ToArray());
+			playerAnimationHandler.InitializeAnimation(runAnimation.TextureName, runAnimation);
+
+			var idleAnimation = new Animation("playerIdle", new Point(32, 32), .075f, Enumerable.Range(0, 10).ToArray());
+			playerAnimationHandler.InitializeAnimation(idleAnimation.TextureName, idleAnimation);
+
+			var jumpAnimation = new Animation("playerJump", new Point(32, 32), 0f, [0]);
+			playerAnimationHandler.InitializeAnimation(jumpAnimation.TextureName, jumpAnimation);
+
+			var fallAnimation = new Animation("playerFall", new Point(32, 32), 0f, [0]);
+			playerAnimationHandler.InitializeAnimation(fallAnimation.TextureName, fallAnimation);
+
+			var doubleJumpAnimation = new Animation("playerDoubleJump", new Point(32, 32), .05f, Enumerable.Range(0, 5).ToArray(), AnimationType.Once, () => { isDoubleJumping = false; });
+			playerAnimationHandler.InitializeAnimation(doubleJumpAnimation.TextureName, doubleJumpAnimation);
+
+			playerAnimationHandler.SetAnimation("playerIdle");
+		}
+
+		public override void Update(GameTime gameTime)
+		{
+
+			
+			Vector2 previousPosition = Position;
+			ApplyGravity(gameTime);
+			Position += velocity * (float)gameTime.ElapsedGameTime.TotalSeconds;
+			collisions = 0;
+			tileCollisionHandler.Update(gameTime, BoundingBoxForCollisions, ref Position, ref previousPosition, ref velocity, ref isGrounded);
+			Vector2 direction;
+			SetInputScheme(out direction);
+
+			if (isGrounded)
+				hasDoubleJumped = false;
+
+
+			cameraManager.Location = new Vector2(Position.X, 112);
+
+
+			SetAnimationScheme(direction);
+
+
+			velocity.X = speed * direction.X;
+
+			base.Update(gameTime, playerAnimationHandler);
+		}
+
+		private void SetInputScheme(out Vector2 direction)
+		{
+			if (inputManager.IsButtonPressed(Buttons.A) && isGrounded)
+			{
+				velocity.Y = -jumpVelocity;
+				isGrounded = false;
+			}
+			else if (inputManager.IsButtonReleased(Buttons.A) && !isGrounded && velocity.Y < -jumpVelocity / 2)
+			{
+				velocity.Y = -(jumpVelocity / 2);
+			}
+
+			if (!isGrounded && !hasDoubleJumped && !isDoubleJumping)
+			{
+				if (inputManager.IsButtonPressed(Buttons.A) && velocity.Y != -jumpVelocity)
+				{
+					isDoubleJumping = true;
+					hasDoubleJumped = true;
+					velocity.Y = -jumpVelocity;
+				}
+
+			}
+
+			direction = Vector2.Zero;
+			
+			if (inputManager.IsButtonDown(Buttons.DPadLeft))
+			{
+				direction = new Vector2(-1, 0);
+				SpriteEffects = SpriteEffects.FlipHorizontally;
+
+			}
+
+			else if (inputManager.IsButtonDown(Buttons.DPadRight))
+			{
+				direction = new Vector2(1, 0);
+				SpriteEffects = SpriteEffects.None;
+
+			}
+
+
+		}
+
+		private void SetAnimationScheme(Vector2 direction)
+		{
+			if (direction.X != 0 && isGrounded)
+				playerAnimationHandler.SetAnimation("playerRun");
+
+
+			if (direction == Vector2.Zero)
+				playerAnimationHandler.SetAnimation("playerIdle");
+
+
+			if (!isGrounded)
+			{
+				
+				if (!isDoubleJumping)
+				{
+					if (velocity.Y < 0)
+					{
+						playerAnimationHandler.SetAnimation("playerJump");
+					}
+					else
+					{
+						playerAnimationHandler.SetAnimation("playerFall");
+
+					}
+				} else 
+				{
+						playerAnimationHandler.SetAnimation("playerDoubleJump");
+				}
+
+			}
+		}
+
+		private void ApplyGravity(GameTime gameTime)
+		{
+			velocity.Y += gravity * (float)gameTime.ElapsedGameTime.TotalSeconds;
+			if (velocity.Y > maxFallSpeed)
+				velocity.Y = maxFallSpeed;
+
+		}
+		
+
+
+
+	
+	
+
+		//public void Draw(SpriteBatch spriteBatch)
+		//{
+		//	var currentAnimation = playerAnimationHandler.CurrentAnimation;
+		//	var sourceRectangle = new Rectangle(currentAnimation.Index * currentAnimation.FrameSize.X, 0, currentAnimation.FrameSize.X, currentAnimation.FrameSize.Y);
+		//	spriteBatch.Draw(textureCache.GetData(currentAnimation.TextureName), new Vector2((float)Math.Round(Position.X), (float)Math.Round(Position.Y)), sourceRectangle, Color.White, 0, OriginToBottomCenter(), 1f, spriteEffects, 1f);
+		//}
+	}
+}
+
+	

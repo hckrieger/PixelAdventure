@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../../libraries/Reusable/Reusable/Reusable.csproj" />
+  <Project Path="PixelAdventure/PixelAdventure.csproj" />
+</Solution>
