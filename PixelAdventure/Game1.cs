@@ -8,8 +8,10 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Reflection.Emit;
 using System.Text.Json;
+using System.Threading;
 
 namespace PixelAdventure
 {
@@ -25,6 +27,15 @@ namespace PixelAdventure
         private DataCache<Texture2D> textureCache;
         Player player;
         private InputManager inputManager;
+		public event EventHandler<CollisionEventArgs> CollisionEventHandler;
+		private HUD HUD;
+
+		List<InteractiveGameEntity> entitiesToRemove = new List<InteractiveGameEntity>();
+
+		public enum InteractiveObjectName
+		{
+			Player
+		}
 
         public Game1()
         {
@@ -44,12 +55,17 @@ namespace PixelAdventure
             displayManager = new DisplayManager(_graphics);
             inputManager = new InputManager(displayManager);
 			
+			
             displayManager.SetWindowSize(new Point(384, 216), 3);
-		//	displayManager.ToggleFullScreen();
+			//displayManager.ToggleFullScreen();
+
+			CollisionEventHandler += (sender, e) => CollectFruit(e);
+			
 
 			var cameraBounds = new Rectangle(0, 0, displayManager.InternalResolution.X, displayManager.InternalResolution.Y);
-			var worldBounds = new Rectangle(0, 0, tileMapManager.TiledMap.Width * tileMapManager.TiledMap.TileWidth, tileMapManager.TiledMap.Height * tileMapManager.TiledMap.TileWidth);
+			var worldBounds = new Rectangle(0, 0, tileMapManager.TiledMap.WorldPixelWidth, tileMapManager.TiledMap.WorldPixelHeight);
 			cameraManager = new CameraManager(cameraBounds, worldBounds);
+			HUD = new HUD(textureCache, cameraManager);
 			tileMapManager.ForEachObject((layer, obj) =>
             {
 
@@ -67,31 +83,26 @@ namespace PixelAdventure
 						textureCache.AddData("playerFall", Content.Load<Texture2D>("Main Characters/Ninja Frog/Fall (32x32)"));
 						
 						player = new Player(obj, textureCache, "playerIdle", tileMapManager, inputManager, cameraManager);
-						
 						objectRegistrar[layer.Name].Add(player);
 						break;
 					
-					case "Strawberry":
-							textureCache.AddData(obj.Name, Content.Load<Texture2D>($"Items/Fruits/{obj.Name}"));
-						var strawberry = new Fruit(obj.Name, new Vector2(obj.X, obj.Y), textureCache, obj.Name);
-						objectRegistrar[layer.Name].Add(strawberry);
+					case "Fruit":
+						string type = obj.Properties.GetValue<string>("FruitType").ToString();
+						textureCache.AddData(type, Content.Load<Texture2D>($"Items/Fruits/{type}"));
+						objectRegistrar[layer.Name].Add(new Fruit(type, new Vector2(obj.X, obj.Y), textureCache, type));
 						break;
-					case "Cherries":
-							textureCache.AddData(obj.Name, Content.Load<Texture2D>($"Items/Fruits/{obj.Name}"));
-						var cherries = new Fruit(obj.Name, new Vector2(obj.X, obj.Y), textureCache, obj.Name);
-						objectRegistrar[layer.Name].Add(cherries);
-						break;
-					case "Orange":
-							textureCache.AddData(obj.Name, Content.Load<Texture2D>($"Items/Fruits/{obj.Name}"));
-						var apple = new Fruit(obj.Name, new Vector2(obj.X, obj.Y), textureCache, obj.Name);
-						objectRegistrar[layer.Name].Add(apple);
-						break;
+
+					//case "End":
+					//	textureCache.AddData(obj.Name, Content.Load<Texture2D>("Items/End (Idle)"));
+					//	InteractiveGameEntity endEntity = new InteractiveGameEntity(textureCache, obj.Name);
+					//	objectRegistrar[layer.Name].Add(endEntity);
+					//	break;
 
 				}
 
 			});
 
-
+			textureCache.AddData("letters", Content.Load<Texture2D>("Fonts/all_8x8"));
 
 		}
 
@@ -119,54 +130,154 @@ namespace PixelAdventure
 
             inputManager.Update();
 
+
+
 			// TODO: Add your update logic here
 			foreach (List<InteractiveGameEntity> interactiveEntityList in objectRegistrar.Values)
 			{
 				foreach (var interactiveGameEntity in interactiveEntityList)
 				{
+
 					interactiveGameEntity.Update(gameTime);
 				}
 			}
 
-			Debug.WriteLine(cameraManager.TransformMatrix);
+
+
+
+			foreach (List<InteractiveGameEntity> interactiveEntityList in objectRegistrar.Values)
+				foreach (List<InteractiveGameEntity> otherInteractiveEntityList in objectRegistrar.Values)
+					InvokeCollision(interactiveEntityList, otherInteractiveEntityList);
 
 			base.Update(gameTime);
-        }
 
 
 
-        protected override void Draw(GameTime gameTime)
-        {
+			if (entitiesToRemove.Count == 0)
+				return;
 
-			
-			displayManager.DrawRenderTarget(_spriteBatch, () =>
-            {
-
-				// TODO: Add your drawing code here
-	
-				tileMapManager.Draw(_spriteBatch);
-
-				foreach (List<InteractiveGameEntity> interactiveEntityList in objectRegistrar.Values)
+				foreach (var layer in objectRegistrar.Values)
 				{
-					foreach (var interactiveGameEntity in interactiveEntityList)
+					foreach (var entity in layer)
 					{
-						interactiveGameEntity.Draw(_spriteBatch);
+						if (entitiesToRemove.Contains(entity))
+						{
+							layer.Remove(entity);
+							break; 
+						}
 					}
 				}
 
-				//   _spriteBatch.Draw(Content.Load<Texture2D>("Jump (32x32)"), new Vector2(64, 160), Color.White);
-			}, cameraManager.TransformMatrix);
+				entitiesToRemove.Clear();
 
 
-
-            base.Draw(gameTime);
+			
         }
 
+
+		private void InvokeCollision(List<InteractiveGameEntity> entityObjects, List<InteractiveGameEntity> otherEntityObjects)
+		{
+			foreach (InteractiveGameEntity interactiveGameEntity in entityObjects)
+			{
+				foreach (InteractiveGameEntity otherInteractiveGameEntity in otherEntityObjects)
+				{
+					if (interactiveGameEntity == otherInteractiveGameEntity)
+						continue;
+
+					if (interactiveGameEntity is IBoundingBoxCollider collider1 &&
+						otherInteractiveGameEntity is IBoundingBoxCollider collider2 &&
+						collider1.BoundingBox.Intersects(collider2.BoundingBox))
+					{
+						CollisionEventHandler?.Invoke(this, new CollisionEventArgs(interactiveGameEntity, otherInteractiveGameEntity));
+					}
+				}
+
+
+			}
+		}
+
+		public void CollectFruit(CollisionEventArgs e)
+		{
+			if (e.entity1.GetType() == typeof(Fruit) && e.entity2.GetType() == typeof(Player))
+			{
+				switch (e.entity1.Name)
+				{
+					case "Cherries":
+						HUD.AddScore(50);
+						break;
+					case "Strawberry":
+						HUD.AddScore(100);
+						break;
+					case "Orange":
+						HUD.AddScore(150);
+						break;
+					default:
+						HUD.AddScore(75);
+						break;
+				}
+
+
+				entitiesToRemove.Add(e.entity1);
+			}
+		}
+		
+
+
+		protected override void Draw(GameTime gameTime)
+        {
+			_graphics.GraphicsDevice.SetRenderTarget(displayManager.RenderTarget);
+
+			_spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: cameraManager.TransformMatrix);
+			tileMapManager.Draw(_spriteBatch);
+			
+			foreach (List<InteractiveGameEntity> interactiveEntityList in objectRegistrar.Values)
+			{
+				foreach (var interactiveGameEntity in interactiveEntityList)
+				{
+					interactiveGameEntity.Draw(_spriteBatch);
+				}
+			}
+			_spriteBatch.End();
+
+			_spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+			HUD.Draw(_spriteBatch);
+			_spriteBatch.End();
+
+			_graphics.GraphicsDevice.SetRenderTarget(null);
+
+
+			_spriteBatch.Begin(samplerState: SamplerState.PointClamp);
+			_spriteBatch.Draw(displayManager.RenderTarget, displayManager.AdjustedViewport, Color.White);
+			_spriteBatch.End();
+
+			//displayManager.DrawRenderTarget(_spriteBatch, () =>
+			//         {
+
+			//	// TODO: Add your drawing code here
+
+			//	tileMapManager.Draw(_spriteBatch);
+			//	HUD.Draw(_spriteBatch);
+			//	foreach (List<InteractiveGameEntity> interactiveEntityList in objectRegistrar.Values)
+			//	{
+			//		foreach (var interactiveGameEntity in interactiveEntityList)
+			//		{
+			//			interactiveGameEntity.Draw(_spriteBatch);
+			//		}
+			//	}
+
+			//	//   _spriteBatch.Draw(Content.Load<Texture2D>("Jump (32x32)"), new Vector2(64, 160), Color.White);
+			//}, cameraManager.TransformMatrix);
+
+
+
+
+
+			base.Draw(gameTime);
+        }
 
 
 
 
 	}
-
 
 }

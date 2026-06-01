@@ -75,7 +75,7 @@ namespace PixelAdventure
 						}
 						else
 						{
-							if (velocity.Y >= 0 && bbox.Center.Y < tileBounds.Top && overlap.Width > 2)
+							if (velocity.Y >= 0 && bbox.Center.Y < tileBounds.Top && overlap.Width > 4)
 							{
 
 
@@ -84,7 +84,7 @@ namespace PixelAdventure
 								position = new Vector2(position.X, tileBounds.Top);
 
 							}
-							else if (velocity.Y <= 0 && bbox.Center.Y > tileBounds.Bottom && overlap.Height > 2)
+							else if (velocity.Y <= 0 && bbox.Center.Y > tileBounds.Bottom && overlap.Height > 8)
 							{
 								position = new Vector2(position.X, previousPosition.Y);
 								velocity.Y = 0;

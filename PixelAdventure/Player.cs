@@ -12,7 +12,7 @@ using System.Text;
 
 namespace PixelAdventure
 {
-	public class Player : InteractiveGameEntity
+	public class Player : InteractiveGameEntity, IBoundingBoxCollider
 	{
 		
 
@@ -44,27 +44,20 @@ namespace PixelAdventure
 
 		private TileCollisionHandler tileCollisionHandler;
 		private CameraManager cameraManager;	
-		private Rectangle BoundingBox
+		public Rectangle BoundingBox
 		{
 			get
 			{
 				Rectangle spriteBounds = new Rectangle((int)Position.X - (int)OriginToBottomCenter().X, (int)Position.Y - (int)OriginToBottomCenter().Y, 32, 32);
-				
+				spriteBounds.X += 7;
+				spriteBounds.Width -= 14;
+				spriteBounds.Height += 1;
 				return spriteBounds;
 			}
+
 		}
 
-		Rectangle BoundingBoxForCollisions
-		{
-			get
-			{
-				Rectangle bbox = BoundingBox;
-				bbox.X += 10;
-				bbox.Width -= 20;
-				bbox.Height += 1;
-				return bbox;
-			}
-		}
+
 
 		private Vector2 OriginToBottomCenter()
 		{
@@ -75,19 +68,21 @@ namespace PixelAdventure
 		private InputManager inputManager;
 		private DataCache<Texture2D> textureCache;
 
+		private int screenWidth;
+
 
 		public Player(TiledObject data, DataCache<Texture2D> textureCache, string textureKey, TilemapManager tilemapManager, InputManager inputManager, CameraManager cameraManager) : base(textureCache, textureKey)
 		{
 			Name = data.Name;	
-			Position = new Vector2(data.X, data.Y);
+			LocalPosition = new Vector2(data.X, data.Y);
 			SourceRectangle = new Rectangle(0, 0, 32, 32);
 			Origin = OriginToBottomCenter();
 			speed = data.Properties.GetValue<int>("Speed");
 			jumpVelocity = data.Properties.GetValue<int>("Jump Velocity");
 			this.textureCache = textureCache;
-			this.cameraManager = cameraManager;	
+			this.cameraManager = cameraManager;
+			screenWidth = cameraManager.CameraBounds.Width;
 
-			
 			tilemap = tilemapManager.TiledMap;
 
 			tileCollisionHandler = new TileCollisionHandler(tilemap);
@@ -120,9 +115,9 @@ namespace PixelAdventure
 			
 			Vector2 previousPosition = Position;
 			ApplyGravity(gameTime);
-			Position += velocity * (float)gameTime.ElapsedGameTime.TotalSeconds;
+			LocalPosition += velocity * (float)gameTime.ElapsedGameTime.TotalSeconds;
 			collisions = 0;
-			tileCollisionHandler.Update(gameTime, BoundingBoxForCollisions, ref Position, ref previousPosition, ref velocity, ref isGrounded);
+			tileCollisionHandler.Update(gameTime, BoundingBox, ref LocalPosition, ref previousPosition, ref velocity, ref isGrounded);
 			Vector2 direction;
 			SetInputScheme(out direction);
 
@@ -130,12 +125,26 @@ namespace PixelAdventure
 				hasDoubleJumped = false;
 
 
-			cameraManager.Location = new Vector2(Position.X, 112);
+
+
+			var halfWidth = cameraManager.CameraBounds.Width * .5f;
+
+
+			Vector2 moveRightOffset = new Vector2(-70, 0);
+			Vector2 moveLeftOffset = new Vector2(70, 0);
+			Vector2 targetOffset = SpriteEffects == SpriteEffects.FlipHorizontally ? moveLeftOffset : moveRightOffset;
+
+			cameraManager.ScreenOffset = Vector2.Lerp(cameraManager.ScreenOffset, targetOffset, .025f);
+			cameraManager.Location = new Vector2(Position.X, Position.Y);
+
+			// Vector2 lerpedPosition = 
+
+
 
 
 			SetAnimationScheme(direction);
 
-
+			
 			velocity.X = speed * direction.X;
 
 			base.Update(gameTime, playerAnimationHandler);
@@ -224,7 +233,7 @@ namespace PixelAdventure
 		}
 		
 
-
+	
 
 	
 	

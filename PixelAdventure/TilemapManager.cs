@@ -175,6 +175,10 @@ namespace PixelAdventure
 		[JsonPropertyName("tilewidth")]
 		public int TileWidth { get; set; }
 
+		public int WorldPixelWidth => TileWidth * Width;
+
+		public int WorldPixelHeight => TileHeight * Height;	
+
 		[JsonPropertyName("type")]
 		public string Type { get; set; } = string.Empty;
 
