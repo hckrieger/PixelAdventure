@@ -53,11 +53,11 @@ namespace PixelAdventure
 			textureCache = new DataCache<Texture2D>();
 			tileMapManager = new TilemapManager(Content, "Data/Tilemaps/level.json", textureCache);
             displayManager = new DisplayManager(_graphics);
-            inputManager = new InputManager(displayManager);
+            inputManager = new InputManager(displayManager, InputManager.BindingType.Platformer);
 			
 			
             displayManager.SetWindowSize(new Point(384, 216), 3);
-			//displayManager.ToggleFullScreen();
+			displayManager.ToggleFullScreen();
 
 			CollisionEventHandler += (sender, e) => CollectFruit(e);
 			
@@ -82,7 +82,7 @@ namespace PixelAdventure
 						textureCache.AddData("playerDoubleJump", Content.Load<Texture2D>("Main Characters/Ninja Frog/Double Jump (32x32)"));
 						textureCache.AddData("playerFall", Content.Load<Texture2D>("Main Characters/Ninja Frog/Fall (32x32)"));
 						
-						player = new Player(obj, textureCache, "playerIdle", tileMapManager, inputManager, cameraManager);
+						player = new Player(obj, textureCache, "playerIdle", tileMapManager, inputManager.Binding, cameraManager);
 						objectRegistrar[layer.Name].Add(player);
 						break;
 					

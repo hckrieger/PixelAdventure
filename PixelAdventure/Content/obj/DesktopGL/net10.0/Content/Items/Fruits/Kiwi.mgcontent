@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <PipelineBuildEvent xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <SourceFile>C:/Users/hckri/source/repos/MonoGame/games/PixelAdventure/PixelAdventure/Content/Items/Fruits/Kiwi.png</SourceFile>
-  <SourceTime>2026-05-12T06:12:00.5469919-04:00</SourceTime>
-  <DestFile>C:/Users/hckri/source/repos/MonoGame/games/PixelAdventure/PixelAdventure/Content/bin/DesktopGL/Content/Items/Fruits/Kiwi.xnb</DestFile>
-  <DestTime>2026-05-26T20:32:05.0332671-04:00</DestTime>
+  <SourceFile>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Items/Fruits/Kiwi.png</SourceFile>
+  <SourceTime>2026-06-01T17:34:49.4020606-04:00</SourceTime>
+  <DestFile>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/bin/DesktopGL/Content/Items/Fruits/Kiwi.xnb</DestFile>
+  <DestTime>2026-06-01T17:39:03.5504896-04:00</DestTime>
   <Importer>TextureImporter</Importer>
   <ImporterTime>2025-06-02T06:31:02-04:00</ImporterTime>
   <Processor>TextureProcessor</Processor>

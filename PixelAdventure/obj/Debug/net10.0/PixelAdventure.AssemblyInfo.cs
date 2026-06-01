@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PixelAdventure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c157bbbee83cc7ab785d81bea1b991b505d1c805")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c851addbd7bcc672f08beabae4c89fad3d0eea21")]
 [assembly: System.Reflection.AssemblyProductAttribute("PixelAdventure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PixelAdventure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

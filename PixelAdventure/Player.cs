@@ -44,6 +44,8 @@ namespace PixelAdventure
 
 		private TileCollisionHandler tileCollisionHandler;
 		private CameraManager cameraManager;	
+
+		private Dictionary<InputManager.InputAction, Func<bool>> input;
 		public Rectangle BoundingBox
 		{
 			get
@@ -65,13 +67,12 @@ namespace PixelAdventure
 		}
 
 
-		private InputManager inputManager;
 		private DataCache<Texture2D> textureCache;
 
 		private int screenWidth;
 
 
-		public Player(TiledObject data, DataCache<Texture2D> textureCache, string textureKey, TilemapManager tilemapManager, InputManager inputManager, CameraManager cameraManager) : base(textureCache, textureKey)
+		public Player(TiledObject data, DataCache<Texture2D> textureCache, string textureKey, TilemapManager tilemapManager, Dictionary<InputManager.InputAction, Func<bool>> input, CameraManager cameraManager) : base(textureCache, textureKey)
 		{
 			Name = data.Name;	
 			LocalPosition = new Vector2(data.X, data.Y);
@@ -87,7 +88,7 @@ namespace PixelAdventure
 
 			tileCollisionHandler = new TileCollisionHandler(tilemap);
 
-			this.inputManager = inputManager;
+			this.input = input;
 			animations = new Dictionary<string, Animation>();
 			playerAnimationHandler = new AnimationHandler();
 
@@ -108,6 +109,8 @@ namespace PixelAdventure
 
 			playerAnimationHandler.SetAnimation("playerIdle");
 		}
+
+
 
 		public override void Update(GameTime gameTime)
 		{
@@ -152,19 +155,19 @@ namespace PixelAdventure
 
 		private void SetInputScheme(out Vector2 direction)
 		{
-			if (inputManager.IsButtonPressed(Buttons.A) && isGrounded)
+			if (input[InputManager.InputAction.Jump].Invoke() && isGrounded)
 			{
 				velocity.Y = -jumpVelocity;
 				isGrounded = false;
 			}
-			else if (inputManager.IsButtonReleased(Buttons.A) && !isGrounded && velocity.Y < -jumpVelocity / 2)
+			else if (input[InputManager.InputAction.Jump].Invoke() && !isGrounded && velocity.Y < -jumpVelocity / 2)
 			{
 				velocity.Y = -(jumpVelocity / 2);
 			}
 
 			if (!isGrounded && !hasDoubleJumped && !isDoubleJumping)
 			{
-				if (inputManager.IsButtonPressed(Buttons.A) && velocity.Y != -jumpVelocity)
+				if (input[InputManager.InputAction.Jump].Invoke() && velocity.Y != -jumpVelocity)
 				{
 					isDoubleJumping = true;
 					hasDoubleJumped = true;
@@ -175,14 +178,14 @@ namespace PixelAdventure
 
 			direction = Vector2.Zero;
 			
-			if (inputManager.IsButtonDown(Buttons.DPadLeft))
+			if (input[InputManager.InputAction.MoveLeft].Invoke())
 			{
 				direction = new Vector2(-1, 0);
 				SpriteEffects = SpriteEffects.FlipHorizontally;
 
 			}
 
-			else if (inputManager.IsButtonDown(Buttons.DPadRight))
+			else if (input[InputManager.InputAction.MoveRight].Invoke())
 			{
 				direction = new Vector2(1, 0);
 				SpriteEffects = SpriteEffects.None;

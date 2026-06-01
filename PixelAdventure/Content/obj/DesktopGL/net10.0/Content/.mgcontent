@@ -4,23 +4,23 @@
   <Platform>DesktopGL</Platform>
   <Config />
   <SourceFiles>
-    <File>C:/Users/hckri/source/repos/MonoGame/games/PixelAdventure/PixelAdventure/Content/Background/Green.png</File>
-    <File>C:/Users/hckri/source/repos/MonoGame/games/PixelAdventure/PixelAdventure/Content/Fonts/all_8x8.png</File>
-    <File>C:/Users/hckri/source/repos/MonoGame/games/PixelAdventure/PixelAdventure/Content/Items/Fruits/Apple.png</File>
-    <File>C:/Users/hckri/source/repos/MonoGame/games/PixelAdventure/PixelAdventure/Content/Items/Fruits/Bananas.png</File>
-    <File>C:/Users/hckri/source/repos/MonoGame/games/PixelAdventure/PixelAdventure/Content/Items/Fruits/Cherries.png</File>
-    <File>C:/Users/hckri/source/repos/MonoGame/games/PixelAdventure/PixelAdventure/Content/Items/Fruits/Collected.png</File>
-    <File>C:/Users/hckri/source/repos/MonoGame/games/PixelAdventure/PixelAdventure/Content/Items/Fruits/Kiwi.png</File>
-    <File>C:/Users/hckri/source/repos/MonoGame/games/PixelAdventure/PixelAdventure/Content/Items/Fruits/Melon.png</File>
-    <File>C:/Users/hckri/source/repos/MonoGame/games/PixelAdventure/PixelAdventure/Content/Items/Fruits/Orange.png</File>
-    <File>C:/Users/hckri/source/repos/MonoGame/games/PixelAdventure/PixelAdventure/Content/Items/Fruits/Pineapple.png</File>
-    <File>C:/Users/hckri/source/repos/MonoGame/games/PixelAdventure/PixelAdventure/Content/Items/Fruits/Strawberry.png</File>
-    <File>C:/Users/hckri/source/repos/MonoGame/games/PixelAdventure/PixelAdventure/Content/Main Characters/Ninja Frog/Double Jump (32x32).png</File>
-    <File>C:/Users/hckri/source/repos/MonoGame/games/PixelAdventure/PixelAdventure/Content/Main Characters/Ninja Frog/Fall (32x32).png</File>
-    <File>C:/Users/hckri/source/repos/MonoGame/games/PixelAdventure/PixelAdventure/Content/Main Characters/Ninja Frog/Idle (32x32).png</File>
-    <File>C:/Users/hckri/source/repos/MonoGame/games/PixelAdventure/PixelAdventure/Content/Main Characters/Ninja Frog/Jump (32x32).png</File>
-    <File>C:/Users/hckri/source/repos/MonoGame/games/PixelAdventure/PixelAdventure/Content/Main Characters/Ninja Frog/Run (32x32).png</File>
-    <File>C:/Users/hckri/source/repos/MonoGame/games/PixelAdventure/PixelAdventure/Content/Terrain/Terrain (16x16).png</File>
+    <File>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Background/Green.png</File>
+    <File>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Fonts/all_8x8.png</File>
+    <File>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Items/Fruits/Apple.png</File>
+    <File>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Items/Fruits/Bananas.png</File>
+    <File>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Items/Fruits/Cherries.png</File>
+    <File>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Items/Fruits/Collected.png</File>
+    <File>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Items/Fruits/Kiwi.png</File>
+    <File>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Items/Fruits/Melon.png</File>
+    <File>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Items/Fruits/Orange.png</File>
+    <File>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Items/Fruits/Pineapple.png</File>
+    <File>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Items/Fruits/Strawberry.png</File>
+    <File>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Main Characters/Ninja Frog/Double Jump (32x32).png</File>
+    <File>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Main Characters/Ninja Frog/Fall (32x32).png</File>
+    <File>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Main Characters/Ninja Frog/Idle (32x32).png</File>
+    <File>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Main Characters/Ninja Frog/Jump (32x32).png</File>
+    <File>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Main Characters/Ninja Frog/Run (32x32).png</File>
+    <File>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Terrain/Terrain (16x16).png</File>
   </SourceFiles>
   <DestFiles>
     <File xsi:nil="true" />
