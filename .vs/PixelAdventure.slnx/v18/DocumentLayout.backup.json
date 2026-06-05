@@ -3,16 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\hckri\\source\\repos\\Game\\MonoGame\\Games\\PixelAdventure\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{A59CB1BC-15F0-D1AB-0017-7D7BD6DD9F84}|PixelAdventure\\PixelAdventure.csproj|c:\\users\\hckri\\source\\repos\\game\\monogame\\games\\pixeladventure\\pixeladventure\\coreentityprocessing\\components\\drawcalldatacomponents.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A59CB1BC-15F0-D1AB-0017-7D7BD6DD9F84}|PixelAdventure\\PixelAdventure.csproj|solutionrelative:pixeladventure\\coreentityprocessing\\components\\drawcalldatacomponents.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{A59CB1BC-15F0-D1AB-0017-7D7BD6DD9F84}|PixelAdventure\\PixelAdventure.csproj|c:\\users\\hckri\\source\\repos\\game\\monogame\\games\\pixeladventure\\pixeladventure\\interactivegameentities\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A59CB1BC-15F0-D1AB-0017-7D7BD6DD9F84}|PixelAdventure\\PixelAdventure.csproj|solutionrelative:pixeladventure\\interactivegameentities\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A59CB1BC-15F0-D1AB-0017-7D7BD6DD9F84}|PixelAdventure\\PixelAdventure.csproj|c:\\users\\hckri\\source\\repos\\game\\monogame\\games\\pixeladventure\\pixeladventure\\coreentityprocessing\\spriterenderer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A59CB1BC-15F0-D1AB-0017-7D7BD6DD9F84}|PixelAdventure\\PixelAdventure.csproj|solutionrelative:pixeladventure\\coreentityprocessing\\spriterenderer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A59CB1BC-15F0-D1AB-0017-7D7BD6DD9F84}|PixelAdventure\\PixelAdventure.csproj|c:\\users\\hckri\\source\\repos\\game\\monogame\\games\\pixeladventure\\pixeladventure\\coreentityprocessing\\components\\spriterendering.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A59CB1BC-15F0-D1AB-0017-7D7BD6DD9F84}|PixelAdventure\\PixelAdventure.csproj|solutionrelative:pixeladventure\\coreentityprocessing\\components\\spriterendering.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A59CB1BC-15F0-D1AB-0017-7D7BD6DD9F84}|PixelAdventure\\PixelAdventure.csproj|c:\\users\\hckri\\source\\repos\\game\\monogame\\games\\pixeladventure\\pixeladventure\\pixeladventure.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
@@ -24,10 +24,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{A59CB1BC-15F0-D1AB-0017-7D7BD6DD9F84}|PixelAdventure\\PixelAdventure.csproj|c:\\users\\hckri\\source\\repos\\game\\monogame\\games\\pixeladventure\\pixeladventure\\coreentityprocessing\\entity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A59CB1BC-15F0-D1AB-0017-7D7BD6DD9F84}|PixelAdventure\\PixelAdventure.csproj|solutionrelative:pixeladventure\\coreentityprocessing\\entity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A59CB1BC-15F0-D1AB-0017-7D7BD6DD9F84}|PixelAdventure\\PixelAdventure.csproj|c:\\users\\hckri\\source\\repos\\game\\monogame\\games\\pixeladventure\\pixeladventure\\coreentityprocessing\\components\\transfrom.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A59CB1BC-15F0-D1AB-0017-7D7BD6DD9F84}|PixelAdventure\\PixelAdventure.csproj|solutionrelative:pixeladventure\\coreentityprocessing\\components\\transfrom.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A59CB1BC-15F0-D1AB-0017-7D7BD6DD9F84}|PixelAdventure\\PixelAdventure.csproj|c:\\users\\hckri\\source\\repos\\game\\monogame\\games\\pixeladventure\\pixeladventure\\game1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -66,17 +62,17 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "Player.cs",
               "DocumentMoniker": "C:\\Users\\hckri\\source\\repos\\Game\\MonoGame\\Games\\PixelAdventure\\PixelAdventure\\InteractiveGameEntities\\Player.cs",
               "RelativeDocumentMoniker": "PixelAdventure\\InteractiveGameEntities\\Player.cs",
               "ToolTip": "C:\\Users\\hckri\\source\\repos\\Game\\MonoGame\\Games\\PixelAdventure\\PixelAdventure\\InteractiveGameEntities\\Player.cs",
               "RelativeToolTip": "PixelAdventure\\InteractiveGameEntities\\Player.cs",
-              "ViewState": "AgIAADQAAAAAAAAAAAAQwJsAAAA0AAAAAAAAAA==",
+              "ViewState": "AgIAAIUAAAAAAAAAAAAkwJsAAAA0AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-06-01T22:35:21.151Z",
               "IsPinned": true,
@@ -96,7 +92,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "SpriteRenderer.cs",
               "DocumentMoniker": "C:\\Users\\hckri\\source\\repos\\Game\\MonoGame\\Games\\PixelAdventure\\PixelAdventure\\CoreEntityProcessing\\SpriteRenderer.cs",
               "RelativeDocumentMoniker": "PixelAdventure\\CoreEntityProcessing\\SpriteRenderer.cs",
@@ -108,27 +104,16 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "SpriteRendering.cs",
-              "DocumentMoniker": "C:\\Users\\hckri\\source\\repos\\Game\\MonoGame\\Games\\PixelAdventure\\PixelAdventure\\CoreEntityProcessing\\Components\\SpriteRendering.cs",
-              "RelativeDocumentMoniker": "PixelAdventure\\CoreEntityProcessing\\Components\\SpriteRendering.cs",
-              "ToolTip": "C:\\Users\\hckri\\source\\repos\\Game\\MonoGame\\Games\\PixelAdventure\\PixelAdventure\\CoreEntityProcessing\\Components\\SpriteRendering.cs",
-              "RelativeToolTip": "PixelAdventure\\CoreEntityProcessing\\Components\\SpriteRendering.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAMAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "DrawcallDataComponents.cs",
+              "DocumentMoniker": "C:\\Users\\hckri\\source\\repos\\Game\\MonoGame\\Games\\PixelAdventure\\PixelAdventure\\CoreEntityProcessing\\Components\\DrawcallDataComponents.cs",
+              "RelativeDocumentMoniker": "PixelAdventure\\CoreEntityProcessing\\Components\\DrawcallDataComponents.cs",
+              "ToolTip": "C:\\Users\\hckri\\source\\repos\\Game\\MonoGame\\Games\\PixelAdventure\\PixelAdventure\\CoreEntityProcessing\\Components\\DrawcallDataComponents.cs",
+              "RelativeToolTip": "PixelAdventure\\CoreEntityProcessing\\Components\\DrawcallDataComponents.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAA8AAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-03T22:15:23.561Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "Transfrom.cs",
-              "DocumentMoniker": "C:\\Users\\hckri\\source\\repos\\Game\\MonoGame\\Games\\PixelAdventure\\PixelAdventure\\CoreEntityProcessing\\Components\\Transfrom.cs",
-              "RelativeDocumentMoniker": "PixelAdventure\\CoreEntityProcessing\\Components\\Transfrom.cs",
-              "ToolTip": "C:\\Users\\hckri\\source\\repos\\Game\\MonoGame\\Games\\PixelAdventure\\PixelAdventure\\CoreEntityProcessing\\Components\\Transfrom.cs",
-              "RelativeToolTip": "PixelAdventure\\CoreEntityProcessing\\Components\\Transfrom.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-03T22:13:50.98Z"
+              "WhenOpened": "2026-06-03T22:15:23.561Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -156,7 +141,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 7,
               "Title": "AnimationHandler.cs",
               "DocumentMoniker": "C:\\Users\\hckri\\source\\repos\\Game\\MonoGame\\Libraries\\Reusable\\Reusable\\AnimationHandler.cs",
               "RelativeDocumentMoniker": "..\\..\\Libraries\\Reusable\\Reusable\\AnimationHandler.cs",
@@ -168,7 +153,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 8,
               "Title": "InteractiveGameEntity.cs",
               "DocumentMoniker": "C:\\Users\\hckri\\source\\repos\\Game\\MonoGame\\Games\\PixelAdventure\\PixelAdventure\\InteractiveGameEntity.cs",
               "RelativeDocumentMoniker": "PixelAdventure\\InteractiveGameEntity.cs",
@@ -180,7 +165,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 10,
               "Title": "Fruit.cs",
               "DocumentMoniker": "C:\\Users\\hckri\\source\\repos\\Game\\MonoGame\\Games\\PixelAdventure\\PixelAdventure\\InteractiveGameEntities\\Fruit.cs",
               "RelativeDocumentMoniker": "PixelAdventure\\InteractiveGameEntities\\Fruit.cs",
@@ -192,7 +177,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 9,
               "Title": "Start.cs",
               "DocumentMoniker": "C:\\Users\\hckri\\source\\repos\\Game\\MonoGame\\Games\\PixelAdventure\\PixelAdventure\\InteractiveGameEntities\\Start.cs",
               "RelativeDocumentMoniker": "PixelAdventure\\InteractiveGameEntities\\Start.cs",
@@ -204,7 +189,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 13,
               "Title": "TilemapManager.cs",
               "DocumentMoniker": "C:\\Users\\hckri\\source\\repos\\Game\\MonoGame\\Games\\PixelAdventure\\PixelAdventure\\TilemapManager.cs",
               "RelativeDocumentMoniker": "PixelAdventure\\TilemapManager.cs",
@@ -216,7 +201,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 6,
               "Title": "Game1.cs",
               "DocumentMoniker": "C:\\Users\\hckri\\source\\repos\\Game\\MonoGame\\Games\\PixelAdventure\\PixelAdventure\\Game1.cs",
               "RelativeDocumentMoniker": "PixelAdventure\\Game1.cs",
@@ -228,7 +213,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 11,
               "Title": "DisplayManager.cs",
               "DocumentMoniker": "C:\\Users\\hckri\\source\\repos\\Game\\MonoGame\\Libraries\\Reusable\\Reusable\\Services\\DisplayManager.cs",
               "RelativeDocumentMoniker": "..\\..\\Libraries\\Reusable\\Reusable\\Services\\DisplayManager.cs",
@@ -240,7 +225,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 12,
               "Title": "InputManager.cs",
               "DocumentMoniker": "C:\\Users\\hckri\\source\\repos\\Game\\MonoGame\\Libraries\\Reusable\\Reusable\\Services\\InputManager.cs",
               "RelativeDocumentMoniker": "..\\..\\Libraries\\Reusable\\Reusable\\Services\\InputManager.cs",

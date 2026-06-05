@@ -6,14 +6,21 @@ using System.Text;
 
 namespace PixelAdventure.CoreEntityProcessing.Components
 {
-	public ref struct Transfrom
+
+	public static class MainData
+	{
+		public static TransformData TransformData = new TransformData();
+		public static RenderableData SpriteData = new RenderableData();
+	}
+	public struct TransformData
 	{
 		public Vector2[] Position;
-		public Vector2[] Rotation;
-		public Vector2[] Scale;
+		public float[] Rotation;
+		public int[] Scale;
+		public bool[] Active;
 	}
 
-	public ref struct SpriteRenderer
+	public struct RenderableData
 	{
 		public string[] TextureString;
 		public Rectangle[] SourceRectangle;
@@ -21,5 +28,25 @@ namespace PixelAdventure.CoreEntityProcessing.Components
 		public Vector2[] Origin;
 		public SpriteEffects[] SpriteEffects;
 		public float[] LayerDepth;
+		public bool[] Visible;
+	}
+
+	public struct TransformDataInstance
+	{
+		public Vector2 Position;
+		public float Rotation;
+		public int Scale;
+		public bool Active;
+	}
+
+	public struct RenderableDataInstance
+	{
+		public string TextureString;
+		public Rectangle SourceRectangle;
+		public Color Color;
+		public Vector2 Origin;
+		public SpriteEffects SpriteEffects;
+		public float LayerDepth;
+		public bool Visible;
 	}
 }
