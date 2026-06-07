@@ -12,7 +12,7 @@ namespace PixelAdventure.CoreEntityProcessing
 
 	public class EntityManager
 	{
-		private List<Entity> entities;
+		private List<Entity> entities = new List<Entity>();
 		public EntityDrawcallDataBatcher entityDrawCallBatcher { get; set; }
 		private int numberOfEntities;
 		public TransformData TransformDataSet;
@@ -30,10 +30,8 @@ namespace PixelAdventure.CoreEntityProcessing
 		public void AddEntity(Entity entity, TransformDataInstance? transformDataInstance = null, RenderableDataInstance? spriteRenderDataInstance = null)
 		{
 			int id = entity.Id;
-			entity.TransformDataSet = TransformDataSet;
-			entity.SpriteDataSet = SpriteDataSet;
 
-			entity.TransformData = transformDataInstance ?? new TransformDataInstance
+			entity.TransformInstance = transformDataInstance ?? new TransformDataInstance
 			{
 				Position = Vector2.Zero,
 				Rotation = 0f,
@@ -41,7 +39,7 @@ namespace PixelAdventure.CoreEntityProcessing
 				Active = true
 			};
 
-			entity.SpriteData = spriteRenderDataInstance ?? new RenderableDataInstance
+			entity.SpriteRenderInstance = spriteRenderDataInstance ?? new RenderableDataInstance
 			{
 				TextureString = string.Empty,
 				SourceRectangle = Rectangle.Empty,
@@ -80,18 +78,18 @@ namespace PixelAdventure.CoreEntityProcessing
 	public class Entity
 	{
 		private static int nextId = 0;
-		public TransformData TransformDataSet;
-		public RenderableData SpriteDataSet;
-		public TransformDataInstance TransformData
+		private EntityManager entityManager; 
+		private TransformDataInstance transformInstance;
+		public TransformDataInstance TransformInstance
 		{
 			get
 			{
 				return new TransformDataInstance
 				{
-					Position = TransformDataSet.Position[Id],
-					Rotation = TransformDataSet.Rotation[Id],
-					Scale = TransformDataSet.Scale[Id],
-					Active = TransformDataSet.Active[Id]
+					Position = entityManager.TransformDataSet.Position[Id],
+					Rotation = entityManager.TransformDataSet.Rotation[Id],
+					Scale = entityManager.TransformDataSet.Scale[Id],
+					Active = entityManager.TransformDataSet.Active[Id]
 				};
 			}
 
@@ -100,42 +98,45 @@ namespace PixelAdventure.CoreEntityProcessing
 
 				
 
-				TransformDataSet.Position[Id] = value.Position;
-				TransformDataSet.Rotation[Id] = value.Rotation;
-				TransformDataSet.Scale[Id] = value.Scale;
-				TransformDataSet.Active[Id] = value.Active;
+				entityManager.TransformDataSet.Position[Id] = value.Position;
+				entityManager.TransformDataSet.Rotation[Id] = value.Rotation;
+				entityManager.TransformDataSet.Scale[Id] = value.Scale;
+				entityManager.TransformDataSet.Active[Id] = value.Active;
 			}
 		}
 
-		public RenderableDataInstance SpriteData
+		public RenderableDataInstance SpriteRenderInstance
 		{
 			get
 			{
 				return new RenderableDataInstance
 				{
-					TextureString = SpriteDataSet.TextureString[Id],
-					SourceRectangle = SpriteDataSet.SourceRectangle[Id],
-					Color = SpriteDataSet.Color[Id],
-					Origin = SpriteDataSet.Origin[Id],
-					SpriteEffects = SpriteDataSet.SpriteEffects[Id],
-					LayerDepth = SpriteDataSet.LayerDepth[Id],
-					Visible = SpriteDataSet.Visible[Id]
+					TextureString = entityManager.SpriteDataSet.TextureString[Id],
+					SourceRectangle = entityManager.SpriteDataSet.SourceRectangle[Id],
+					Color = entityManager.SpriteDataSet.Color[Id],
+					Origin = entityManager.SpriteDataSet.Origin[Id],
+					SpriteEffects = entityManager.SpriteDataSet.SpriteEffects[Id],
+					LayerDepth = entityManager.SpriteDataSet.LayerDepth[Id],
+					Visible = entityManager.SpriteDataSet.Visible[Id]
 				};
 			}
 			set
 			{
-				SpriteDataSet.TextureString[Id] = value.TextureString;
-				SpriteDataSet.SourceRectangle[Id] = value.SourceRectangle;
-				SpriteDataSet.Color[Id] = value.Color;
-				SpriteDataSet.Origin[Id] = value.Origin;
-				SpriteDataSet.SpriteEffects[Id] = value.SpriteEffects;
-				SpriteDataSet.LayerDepth[Id] = value.LayerDepth;
-				SpriteDataSet.Visible[Id] = value.Visible;
+				entityManager.SpriteDataSet.TextureString[Id] = value.TextureString;
+				entityManager.SpriteDataSet.SourceRectangle[Id] = value.SourceRectangle;
+				entityManager.SpriteDataSet.Color[Id] = value.Color;
+				entityManager.SpriteDataSet.Origin[Id] = value.Origin;
+				entityManager.SpriteDataSet.SpriteEffects[Id] = value.SpriteEffects;
+				entityManager.SpriteDataSet.LayerDepth[Id] = value.LayerDepth;
+				entityManager.SpriteDataSet.Visible[Id] = value.Visible;
 			}
 		}
 		public int Id { get; private set; } = nextId++;
 
-
+		public Entity(EntityManager entityManager)
+		{
+			this.entityManager = entityManager;
+		}
 
 
 	}

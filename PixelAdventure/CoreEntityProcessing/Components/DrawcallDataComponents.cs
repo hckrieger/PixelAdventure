@@ -80,7 +80,7 @@ namespace PixelAdventure.CoreEntityProcessing.Components
 			Origin = Vector2.Zero;
 			SpriteEffects = SpriteEffects.None;
 			LayerDepth = 1f;
-			Visible = false;
+			Visible = true;
 		}
 	}
 }

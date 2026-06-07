@@ -106,3 +106,8 @@ C:\Users\hckri\source\repos\Game\MonoGame\Games\PixelAdventure\PixelAdventure\ob
 C:\Users\hckri\source\repos\Game\MonoGame\Games\PixelAdventure\PixelAdventure\obj\Debug\net10.0\PixelAdventure.pdb
 C:\Users\hckri\source\repos\Game\MonoGame\Games\PixelAdventure\PixelAdventure\obj\Debug\net10.0\PixelAdventure.genruntimeconfig.cache
 C:\Users\hckri\source\repos\Game\MonoGame\Games\PixelAdventure\PixelAdventure\obj\Debug\net10.0\ref\PixelAdventure.dll
+C:\Users\hckri\source\repos\Game\MonoGame\Games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\Content\Items\Checkpoints\End\End (Idle).xnb
+C:\Users\hckri\source\repos\Game\MonoGame\Games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\Content\Items\Checkpoints\End\End (Pressed) (64x64).xnb
+C:\Users\hckri\source\repos\Game\MonoGame\Games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\Content\Items\Checkpoints\Start\Start (Idle).xnb
+C:\Users\hckri\source\repos\Game\MonoGame\Games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\Content\Items\Checkpoints\Start\Start (Moving) (64x64).xnb
+C:\Users\hckri\source\repos\Game\MonoGame\Games\PixelAdventure\PixelAdventure\bin\Debug\net10.0\Content\Items\Checkpoints\End (Idle).xnb

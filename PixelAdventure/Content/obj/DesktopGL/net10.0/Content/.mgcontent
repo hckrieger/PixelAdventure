@@ -6,6 +6,7 @@
   <SourceFiles>
     <File>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Background/Green.png</File>
     <File>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Fonts/all_8x8.png</File>
+    <File>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Items/Checkpoints/End/End (Idle).png</File>
     <File>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Items/Fruits/Apple.png</File>
     <File>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Items/Fruits/Bananas.png</File>
     <File>C:/Users/hckri/source/repos/Game/MonoGame/Games/PixelAdventure/PixelAdventure/Content/Items/Fruits/Cherries.png</File>
@@ -25,6 +26,7 @@
   <DestFiles>
     <File xsi:nil="true" />
     <File xsi:nil="true" />
+    <File>Items/Checkpoints/End (Idle)</File>
     <File xsi:nil="true" />
     <File xsi:nil="true" />
     <File xsi:nil="true" />

@@ -2,6 +2,8 @@
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using PixelAdventure.CoreEntityProcessing;
+using PixelAdventure.CoreEntityProcessing.Components;
 using Reusable;
 using Reusable.Services;
 using System;
@@ -23,7 +25,8 @@ namespace PixelAdventure
         private TilemapManager tileMapManager;
 		private CameraManager cameraManager;
         private Texture2D rectangleTexture;
-        private Dictionary<string, List<InteractiveGameEntity>> objectRegistrar = new Dictionary<string, List<InteractiveGameEntity>>();    
+        private Dictionary<string, List<Entity>> objectRegistrar = new Dictionary<string, List<Entity>>();    
+		
         private DataCache<Texture2D> textureCache;
         Player player;
         private InputManager inputManager;
@@ -31,6 +34,9 @@ namespace PixelAdventure
 		private HUD HUD;
 
 		List<InteractiveGameEntity> entitiesToRemove = new List<InteractiveGameEntity>();
+
+		private EntityDrawcallDataBatcher entityDrawcallDataBatcher;
+		private EntityManager entityManager;
 
 		public enum InteractiveObjectName
 		{
@@ -66,37 +72,62 @@ namespace PixelAdventure
 			var worldBounds = new Rectangle(0, 0, tileMapManager.TiledMap.WorldPixelWidth, tileMapManager.TiledMap.WorldPixelHeight);
 			cameraManager = new CameraManager(cameraBounds, worldBounds);
 			HUD = new HUD(textureCache, cameraManager);
+
+			entityManager = new EntityManager(25);
+			entityDrawcallDataBatcher = new EntityDrawcallDataBatcher(entityManager, textureCache);
+
 			tileMapManager.ForEachObject((layer, obj) =>
             {
 
 				if (!objectRegistrar.ContainsKey(layer.Name))
-					objectRegistrar[layer.Name] = new List<InteractiveGameEntity>();
+					objectRegistrar[layer.Name] = new List<Entity>();
 				
 
 				switch (obj.Name)
 				{
-					case "Player":
-                        textureCache.AddData("playerIdle", Content.Load<Texture2D>("Main Characters/Ninja Frog/Idle (32x32)"));
-                        textureCache.AddData("playerRun", Content.Load<Texture2D>("Main Characters/Ninja Frog/Run (32x32)"));
-                        textureCache.AddData("playerJump", Content.Load<Texture2D>("Main Characters/Ninja Frog/Jump (32x32)"));
-						textureCache.AddData("playerDoubleJump", Content.Load<Texture2D>("Main Characters/Ninja Frog/Double Jump (32x32)"));
-						textureCache.AddData("playerFall", Content.Load<Texture2D>("Main Characters/Ninja Frog/Fall (32x32)"));
+					//case "Player":
+     //                   textureCache.AddData("playerIdle", Content.Load<Texture2D>("Main Characters/Ninja Frog/Idle (32x32)"));
+     //                   textureCache.AddData("playerRun", Content.Load<Texture2D>("Main Characters/Ninja Frog/Run (32x32)"));
+     //                   textureCache.AddData("playerJump", Content.Load<Texture2D>("Main Characters/Ninja Frog/Jump (32x32)"));
+					//	textureCache.AddData("playerDoubleJump", Content.Load<Texture2D>("Main Characters/Ninja Frog/Double Jump (32x32)"));
+					//	textureCache.AddData("playerFall", Content.Load<Texture2D>("Main Characters/Ninja Frog/Fall (32x32)"));
 						
-						player = new Player(obj, textureCache, "playerIdle", tileMapManager, inputManager.Binding, cameraManager);
-						objectRegistrar[layer.Name].Add(player);
-						break;
-					
-					case "Fruit":
-						string type = obj.Properties.GetValue<string>("FruitType").ToString();
-						textureCache.AddData(type, Content.Load<Texture2D>($"Items/Fruits/{type}"));
-						objectRegistrar[layer.Name].Add(new Fruit(type, new Vector2(obj.X, obj.Y), textureCache, type));
-						break;
-
-					//case "End":
-					//	textureCache.AddData(obj.Name, Content.Load<Texture2D>("Items/End (Idle)"));
-					//	InteractiveGameEntity endEntity = new InteractiveGameEntity(textureCache, obj.Name);
-					//	objectRegistrar[layer.Name].Add(endEntity);
+					//	player = new Player(obj, textureCache, "playerIdle", tileMapManager, inputManager.Binding, cameraManager);
+					//	objectRegistrar[layer.Name].Add(player);
 					//	break;
+					
+					//case "Fruit":
+					//	string type = obj.Properties.GetValue<string>("FruitType").ToString();
+					//	textureCache.AddData(type, Content.Load<Texture2D>($"Items/Fruits/{type}"));
+					//	objectRegistrar[layer.Name].Add(new Fruit(type, new Vector2(obj.X, obj.Y), textureCache, type));
+					//	break;
+
+					case "End":
+						textureCache.AddData(obj.Name, Content.Load<Texture2D>("Items/Checkpoints/End/End (Idle)"));
+						//InteractiveGameEntity endEntity = new InteractiveGameEntity(textureCache, obj.Name);
+						//objectRegistrar[layer.Name].Add(endEntity);
+
+						TransformDataInstance transform = new TransformDataInstance
+						{
+							Position = new Vector2(obj.X, obj.Y),
+							Rotation = 0f,
+							Scale = 1,
+							Active = true
+						};
+
+						RenderableDataInstance renderable = new RenderableDataInstance
+						{
+							TextureString = obj.Name,
+							SourceRectangle = new Rectangle(0, 0, 64, 64),
+							Color = Color.White,
+							LayerDepth = 0.5f,
+							SpriteEffects = SpriteEffects.None
+						};
+
+						cameraManager.Location = transform.Position;
+
+						entityManager.AddEntity(new Entity(entityManager), transform, renderable);
+						break;
 
 				}
 
@@ -130,45 +161,43 @@ namespace PixelAdventure
 
             inputManager.Update();
 
-
+			 
 
 			// TODO: Add your update logic here
-			foreach (List<InteractiveGameEntity> interactiveEntityList in objectRegistrar.Values)
-			{
-				foreach (var interactiveGameEntity in interactiveEntityList)
-				{
+			//foreach (List<InteractiveGameEntity> interactiveEntityList in objectRegistrar.Values)
+			//{
+			//	foreach (var interactiveGameEntity in interactiveEntityList)
+			//	{
 
-					interactiveGameEntity.Update(gameTime);
-				}
-			}
-
-
+			//		interactiveGameEntity.Update(gameTime);
+			//	}
+			//}
 
 
-			foreach (List<InteractiveGameEntity> interactiveEntityList in objectRegistrar.Values)
-				foreach (List<InteractiveGameEntity> otherInteractiveEntityList in objectRegistrar.Values)
-					InvokeCollision(interactiveEntityList, otherInteractiveEntityList);
+			//foreach (List<InteractiveGameEntity> interactiveEntityList in objectRegistrar.Values)
+			//	foreach (List<InteractiveGameEntity> otherInteractiveEntityList in objectRegistrar.Values)
+			//		InvokeCollision(interactiveEntityList, otherInteractiveEntityList);
 
 			base.Update(gameTime);
 
 
 
-			if (entitiesToRemove.Count == 0)
-				return;
+			//if (entitiesToRemove.Count == 0)
+			//	return;
 
-				foreach (var layer in objectRegistrar.Values)
-				{
-					foreach (var entity in layer)
-					{
-						if (entitiesToRemove.Contains(entity))
-						{
-							layer.Remove(entity);
-							break; 
-						}
-					}
-				}
+			//	foreach (var layer in objectRegistrar.Values)
+			//	{
+			//		foreach (var entity in layer)
+			//		{
+			//			if (entitiesToRemove.Contains(entity))
+			//			{
+			//				layer.Remove(entity);
+			//				break; 
+			//			}
+			//		}
+			//	}
 
-				entitiesToRemove.Clear();
+			//	entitiesToRemove.Clear();
 
 
 			
@@ -230,13 +259,16 @@ namespace PixelAdventure
 			_spriteBatch.Begin(samplerState: SamplerState.PointClamp, transformMatrix: cameraManager.TransformMatrix);
 			tileMapManager.Draw(_spriteBatch);
 			
-			foreach (List<InteractiveGameEntity> interactiveEntityList in objectRegistrar.Values)
-			{
-				foreach (var interactiveGameEntity in interactiveEntityList)
-				{
-					interactiveGameEntity.Draw(_spriteBatch);
-				}
-			}
+			//foreach (List<InteractiveGameEntity> interactiveEntityList in objectRegistrar.Values)
+			//{
+			//	foreach (var interactiveGameEntity in interactiveEntityList)
+			//	{
+			//		interactiveGameEntity.Draw(_spriteBatch);
+			//	}
+			//}
+			
+			entityDrawcallDataBatcher.Render(_spriteBatch);
+
 			_spriteBatch.End();
 
 			_spriteBatch.Begin(samplerState: SamplerState.PointClamp);

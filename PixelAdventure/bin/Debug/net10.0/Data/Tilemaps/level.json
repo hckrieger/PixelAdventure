@@ -123,6 +123,7 @@
                  "height":0,
                  "id":33,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -141,6 +142,7 @@
                  "height":0,
                  "id":34,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -159,6 +161,7 @@
                  "height":0,
                  "id":36,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -177,6 +180,7 @@
                  "height":0,
                  "id":37,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -195,6 +199,7 @@
                  "height":0,
                  "id":38,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -213,6 +218,7 @@
                  "height":0,
                  "id":39,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -231,6 +237,7 @@
                  "height":0,
                  "id":40,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -249,6 +256,7 @@
                  "height":0,
                  "id":41,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -267,6 +275,7 @@
                  "height":0,
                  "id":42,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -285,6 +294,7 @@
                  "height":0,
                  "id":43,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -303,6 +313,7 @@
                  "height":0,
                  "id":44,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -321,6 +332,7 @@
                  "height":0,
                  "id":45,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -339,6 +351,7 @@
                  "height":0,
                  "id":46,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -357,6 +370,7 @@
                  "height":0,
                  "id":47,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -375,6 +389,7 @@
                  "height":0,
                  "id":48,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -393,6 +408,7 @@
                  "height":0,
                  "id":49,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -411,6 +427,7 @@
                  "height":0,
                  "id":50,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -429,6 +446,7 @@
                  "height":0,
                  "id":51,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -447,6 +465,7 @@
                  "height":0,
                  "id":52,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -465,6 +484,7 @@
                  "height":0,
                  "id":53,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -483,6 +503,7 @@
                  "height":0,
                  "id":54,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -501,6 +522,7 @@
                  "height":0,
                  "id":55,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -519,6 +541,7 @@
                  "height":0,
                  "id":56,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -537,6 +560,7 @@
                  "height":0,
                  "id":57,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -555,6 +579,7 @@
                  "height":0,
                  "id":58,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -573,6 +598,7 @@
                  "height":0,
                  "id":59,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -591,6 +617,7 @@
                  "height":0,
                  "id":60,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -609,6 +636,7 @@
                  "height":0,
                  "id":61,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -627,6 +655,7 @@
                  "height":0,
                  "id":62,
                  "name":"Fruit",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -656,6 +685,7 @@
                  "height":0,
                  "id":63,
                  "name":"End",
+                 "opacity":1,
                  "point":true,
                  "rotation":0,
                  "type":"",
@@ -679,6 +709,7 @@
                  "height":0,
                  "id":1,
                  "name":"Player",
+                 "opacity":1,
                  "point":true,
                  "properties":[
                         {
@@ -708,7 +739,7 @@
  "nextobjectid":64,
  "orientation":"orthogonal",
  "renderorder":"right-down",
- "tiledversion":"1.11.2",
+ "tiledversion":"1.12.2",
  "tileheight":16,
  "tilesets":[
         {

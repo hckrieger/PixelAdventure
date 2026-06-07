@@ -37,6 +37,18 @@
 /processorParam:TextureFormat=Color
 /build:Fonts/all_8x8.png
 
+#begin Items/Checkpoints/End/End (Idle).png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Items/Checkpoints/End/End (Idle).png;Items/Checkpoints/End (Idle)
+
 #begin Items/Fruits/Apple.png
 /importer:TextureImporter
 /processor:TextureProcessor
