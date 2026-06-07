@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using PixelAdventure.CoreEntityProcessing.Components;
 using System;
 using System.Collections.Generic;
@@ -13,10 +14,13 @@ namespace PixelAdventure.CoreEntityProcessing
 	{
 		private List<Entity> entities;
 		public EntityDrawcallDataBatcher entityDrawCallBatcher { get; set; }
-
-		public EntityManager()
+		private int numberOfEntities;
+		public TransformData TransformDataSet;
+		public RenderableData SpriteDataSet;
+		public EntityManager(int numberOfEntities)
 		{
-
+			TransformDataSet = new TransformData(numberOfEntities);
+			SpriteDataSet = new RenderableData(numberOfEntities);
 		}
 		public List<Entity> GetEntities()
 		{
@@ -26,43 +30,27 @@ namespace PixelAdventure.CoreEntityProcessing
 		public void AddEntity(Entity entity, TransformDataInstance? transformDataInstance = null, RenderableDataInstance? spriteRenderDataInstance = null)
 		{
 			int id = entity.Id;
-			entity.EntityCategory = Entity.Category.Neither;
-			if (transformDataInstance.HasValue)
-			{
-				entity.EntityCategory = Entity.Category.UpdatableOnly;
-				MainData.TransformData.Position[id] = transformDataInstance.Value.Position;
-				MainData.TransformData.Rotation[id] = transformDataInstance.Value.Rotation;
-				MainData.TransformData.Scale[id] = transformDataInstance.Value.Scale;
-				MainData.TransformData.Active[id] = transformDataInstance.Value.Active;
+			entity.TransformDataSet = TransformDataSet;
+			entity.SpriteDataSet = SpriteDataSet;
 
-			} else
+			entity.TransformData = transformDataInstance ?? new TransformDataInstance
 			{
-				MainData.TransformData.Position[id] = Vector2.Zero;
-				MainData.TransformData.Rotation[id] = 0;
-				MainData.TransformData.Scale[id] = 1;
-				MainData.TransformData.Active[id] = false;
-			}
+				Position = Vector2.Zero,
+				Rotation = 0f,
+				Scale = 1,
+				Active = true
+			};
 
-			if (spriteRenderDataInstance.HasValue)
+			entity.SpriteData = spriteRenderDataInstance ?? new RenderableDataInstance
 			{
-				entity.EntityCategory = Entity.Category.Renderable;
-				MainData.SpriteData.TextureString[id] = spriteRenderDataInstance.Value.TextureString;
-				MainData.SpriteData.SourceRectangle[id] = spriteRenderDataInstance.Value.SourceRectangle;
-				MainData.SpriteData.Color[id] = spriteRenderDataInstance.Value.Color;
-				MainData.SpriteData.Origin[id] = spriteRenderDataInstance.Value.Origin;
-				MainData.SpriteData.SpriteEffects[id] = spriteRenderDataInstance.Value.SpriteEffects;
-				MainData.SpriteData.LayerDepth[id] = spriteRenderDataInstance.Value.LayerDepth;
-				MainData.SpriteData.Visible[id] = spriteRenderDataInstance.Value.Visible;
-			} else
-			{
-				MainData.SpriteData.TextureString[id] = string.Empty;
-				MainData.SpriteData.SourceRectangle[id] = Rectangle.Empty;
-				MainData.SpriteData.Color[id] = default;
-				MainData.SpriteData.Origin[id] = Vector2.Zero;
-				MainData.SpriteData.SpriteEffects[id] = default;
-				MainData.SpriteData.LayerDepth[id] = default;
-				MainData.SpriteData.Visible[id] = false;
-			}
+				TextureString = string.Empty,
+				SourceRectangle = Rectangle.Empty,
+				Color = Color.White,
+				Origin = Vector2.Zero,
+				SpriteEffects = SpriteEffects.None,
+				LayerDepth = 0f,
+				Visible = true
+			};
 
 			entities.Add(entity);
 		}
@@ -92,26 +80,68 @@ namespace PixelAdventure.CoreEntityProcessing
 	public class Entity
 	{
 		private static int nextId = 0;
+		public TransformData TransformDataSet;
+		public RenderableData SpriteDataSet;
+		public TransformDataInstance TransformData
+		{
+			get
+			{
+				return new TransformDataInstance
+				{
+					Position = TransformDataSet.Position[Id],
+					Rotation = TransformDataSet.Rotation[Id],
+					Scale = TransformDataSet.Scale[Id],
+					Active = TransformDataSet.Active[Id]
+				};
+			}
 
+			set
+			{
+
+				
+
+				TransformDataSet.Position[Id] = value.Position;
+				TransformDataSet.Rotation[Id] = value.Rotation;
+				TransformDataSet.Scale[Id] = value.Scale;
+				TransformDataSet.Active[Id] = value.Active;
+			}
+		}
+
+		public RenderableDataInstance SpriteData
+		{
+			get
+			{
+				return new RenderableDataInstance
+				{
+					TextureString = SpriteDataSet.TextureString[Id],
+					SourceRectangle = SpriteDataSet.SourceRectangle[Id],
+					Color = SpriteDataSet.Color[Id],
+					Origin = SpriteDataSet.Origin[Id],
+					SpriteEffects = SpriteDataSet.SpriteEffects[Id],
+					LayerDepth = SpriteDataSet.LayerDepth[Id],
+					Visible = SpriteDataSet.Visible[Id]
+				};
+			}
+			set
+			{
+				SpriteDataSet.TextureString[Id] = value.TextureString;
+				SpriteDataSet.SourceRectangle[Id] = value.SourceRectangle;
+				SpriteDataSet.Color[Id] = value.Color;
+				SpriteDataSet.Origin[Id] = value.Origin;
+				SpriteDataSet.SpriteEffects[Id] = value.SpriteEffects;
+				SpriteDataSet.LayerDepth[Id] = value.LayerDepth;
+				SpriteDataSet.Visible[Id] = value.Visible;
+			}
+		}
 		public int Id { get; private set; } = nextId++;
 
-		public enum Category
-		{
-			UpdatableOnly,
-			Renderable,
-			Neither
-		}
 
-		public Category EntityCategory { get; set; }
 
 
 	}
 
-	public class  MainComponentAccessor
-	{
-		public MainComponentAccessor()
-		{
-			
-		}
-	}
+
+
+
+
 }

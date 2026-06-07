@@ -12,23 +12,18 @@ namespace PixelAdventure.CoreEntityProcessing
 	{
 		public EntityManager entityManager;
 		private DataCache<Texture2D> textureCache;
+		private TransformData TransformData;
+		private RenderableData SpriteData;
 
-		public EntityDrawcallDataBatcher(DataCache<Texture2D> textureCache)
+		public EntityDrawcallDataBatcher(EntityManager entityManager, DataCache<Texture2D> textureCache)
 		{
-			entityManager = new EntityManager();
 			this.textureCache = textureCache;
+			this.entityManager = entityManager;	
+			TransformData = entityManager.TransformDataSet;
+			SpriteData = entityManager.SpriteDataSet;
 		}
 
-		//public void Update()
-		//{
-
-		//	for (int i = 0; i < entityManager.GetEntities().Count; i++)
-		//	{
-		//		var entity = entityManager.GetEntities()[i];
-				
-
-		//	}
-		//}
+		
 
 
 		public void Render(SpriteBatch spriteBatch)
@@ -36,25 +31,21 @@ namespace PixelAdventure.CoreEntityProcessing
 
 			foreach (var entity in entityManager.GetEntities())
 			{
-				if (entity.EntityCategory == Entity.Category.Neither)
-					return;
-
-				if (entity.EntityCategory == Entity.Category.Renderable)
-				{
+				
 					var id = entity.Id;
 
 					spriteBatch.Draw(
-						textureCache.GetData(MainData.SpriteData.TextureString[id]),
-						MainData.TransformData.Position[id],
-						MainData.SpriteData.SourceRectangle[id],
-						MainData.SpriteData.Color[id],
-						MainData.TransformData.Rotation[id],
-						MainData.SpriteData.Origin[id],
-						MainData.TransformData.Scale[id],
-						MainData.SpriteData.SpriteEffects[id],
-						MainData.SpriteData.LayerDepth[id]
+						textureCache.GetData(SpriteData.TextureString[id]),
+						TransformData.Position[id],
+						SpriteData.SourceRectangle[id],
+						SpriteData.Color[id],
+						TransformData.Rotation[id],
+						SpriteData.Origin[id],
+						TransformData.Scale[id],
+						SpriteData.SpriteEffects[id],
+						SpriteData.LayerDepth[id]
 					);
-				}
+				
 			}
 		}
 	}
